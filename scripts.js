@@ -635,7 +635,7 @@ const prevBtn = document.createElement('button');
 prevBtn.type = 'button';
 prevBtn.className = 'clip-btn';
 prevBtn.textContent = '◀';
-prevBtn.title = 'Предыдущий клип';
+prevBtn.title = 'previous';
 
 const clipCounter = document.createElement('span');
 clipCounter.className = 'clip-counter';
@@ -644,31 +644,31 @@ const nextBtn = document.createElement('button');
 nextBtn.type = 'button';
 nextBtn.className = 'clip-btn';
 nextBtn.textContent = '▶';
-nextBtn.title = 'Следующий клип / Старт';
+nextBtn.title = 'next';
 
 const stopBtn = document.createElement('button');
 stopBtn.type = 'button';
 stopBtn.className = 'clip-btn';
 stopBtn.textContent = '■';
-stopBtn.title = 'Стоп';
+stopBtn.title = 'pause';
 
 const repeatClipBtn = document.createElement('button');
 repeatClipBtn.type = 'button';
 repeatClipBtn.className = 'clip-btn';
 repeatClipBtn.textContent = '🔂 1x';
-repeatClipBtn.title = 'Повторять текущий клип (рипит)';
+repeatClipBtn.title = 'repeat beat';
 
 const loopBtn = document.createElement('button');
 loopBtn.type = 'button';
 loopBtn.className = 'clip-btn';
 loopBtn.textContent = '🔁 off';
-loopBtn.title = 'Играть всю коллекцию по кругу';
+loopBtn.title = 'loop clips';
 
 const muteBtn = document.createElement('button');
 muteBtn.type = 'button';
 muteBtn.className = 'clip-btn';
 muteBtn.textContent = '🔊';
-muteBtn.title = 'Выключить / включить звук';
+muteBtn.title = 'mute unmute';
 
 const volumeSlider = document.createElement('input');
 volumeSlider.type = 'range';
@@ -677,7 +677,7 @@ volumeSlider.min = '0';
 volumeSlider.max = '1';
 volumeSlider.step = '0.01';
 volumeSlider.value = String(currentVolume);
-volumeSlider.title = 'Громкость';
+volumeSlider.title = 'volume';
 
 const volumeLabel = document.createElement('span');
 volumeLabel.className = 'volume-label';

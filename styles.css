@@ -1,5 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Barrio&family=Flavors&family=Mountains+of+Christmas:wght@400;700&display=swap');
 
+* {
+    box-sizing: border-box;
+}
+
 .barrio-regular {
     font-family: "Barrio", cursive;
     font-weight: 400;
@@ -13,8 +17,8 @@
 }
 
 html {
-    /* Масштабирование под любую ширину экрана (расчет для макета 1920px) */
-    font-size: calc(16 / 1920 * 100vw);
+    /* Масштабирование под любую ширину экрана с безопасными пределами */
+    font-size: clamp(10px, calc(16 / 1920 * 100vw), 22px);
 }
 
 body {
@@ -40,6 +44,8 @@ body {
 
 .image {
     height: 25rem; /* 400px */
+    max-height: 70vh;
+    width: auto;
     display: block;
     cursor: pointer;
 }
@@ -53,6 +59,9 @@ body {
     align-items: center;
     justify-content: space-evenly;
     gap: 0.5rem;
+    flex-wrap: wrap;
+    padding: 0.5rem 0;
+    box-sizing: border-box;
 }
 
 .tabs--bottom {
@@ -62,6 +71,9 @@ body {
     left: 0.625rem;
     width: calc(100% - 1.25rem);
     z-index: 900;
+    flex-wrap: wrap;
+    padding: 0.5rem 0;
+    box-sizing: border-box;
 }
 
 .head_title {
@@ -86,6 +98,9 @@ body {
     width: 11rem; /* 176px */
     height: 11rem;
     flex-shrink: 0;
+    max-width: 90vw;
+    max-height: 90vh;
+    box-sizing: border-box;
 }
 
 .tab {
@@ -113,6 +128,8 @@ body {
     background-color: #0000ff;
     cursor: pointer;
     transition: transform 0.15s;
+    max-width: 90vw;
+    max-height: 90vh;
 }
 
 .tab-item {
@@ -158,9 +175,12 @@ body {
 .scene-video {
     position: fixed;
     top: 50%;
+    left: 50%;
     transform: translate(-50%, -50%);
     width: 25rem; /* 400px */
     height: auto;
+    max-width: 92vw;
+    max-height: 85vh;
     z-index: 1000;
 }
 
@@ -169,25 +189,31 @@ body {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 18.75rem; /* 300px */
+    width: 20rem;
     height: auto;
+    max-width: 92vw;
+    max-height: 85vh;
     z-index: 1000;
 }
 
 /* Единая доска фраз (phrase board.jpg) для приветствия, загрузки и реплик */
 .phrase-board {
     position: fixed;
-    top: calc(50% - 18rem);
-    left: calc(50% + 1rem);
+    top: 25%;
+    left: 50%;
     transform: translate(-50%, -50%);
     z-index: 1001;
-    width: 40.5rem;
-    height: 27.25rem;
+    width: 95vw;
+    max-width: 65rem;
+    height: auto;
+    max-height: 90vh;
     display: flex;
     align-items: center;
     justify-content: center;
     pointer-events: none;
     transition: opacity 0.2s ease;
+    box-sizing: border-box;
+    padding: 9rem;
 }
 
 .phrase-board--hidden {
@@ -211,7 +237,7 @@ body {
 .welcome-prompt {
     position: relative;
     z-index: 1;
-    max-width: 16rem;
+    max-width: 22rem;
     margin: 0 0 1.55rem 0;
     padding: 0 0.5rem;
     border: none;
@@ -281,16 +307,267 @@ body {
 /* Панель управления в вайбе сайта */
 .clip-controls {
     position: fixed;
-    bottom: 20rem;
+    bottom: 27vh;
     left: 50%;
     transform: translateX(-50%);
     z-index: 1002;
     display: flex;
     align-items: center;
-    gap: 0.65rem;
-    padding: 0.55rem 1rem;
+    gap: 0.4rem;
+    padding: 0.4rem 0.75rem;
     background-color: rgba(25, 25, 112, 0.88);
     border: 0.15rem solid #ffffff;
+    border-radius: 0.5rem;
+    max-width: 95vw;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.clip-counter,
+.volume-label {
+    color: #ffffff;
+}
+
+.clip-btn {
+    height: 2.2rem;
+    min-width: 3.5rem;
+    font-size: 1.25rem;
+    font-family: "Barrio", cursive;
+    white-space: nowrap;
+    padding: 0 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 0.15rem solid #ffffff;
+    color: #ffffff;
+    border-radius: 0.4rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.clip-btn:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.clip-btn--active {
+    background-color: #ffffff;
+    color: #191970;
+}
+
+.volume-slider {
+    width: 7rem;
+    max-width: 60vw;
+    height: 0.3rem;
+    accent-color: #ffffff;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 0.15rem;
+    cursor: pointer;
+}
+
+.clip-counter {
+    font-size: 1.1rem;
+    min-width: 4rem;
+    text-align: center;
+}
+
+.volume-label {
+    font-size: 1.1rem;
+    min-width: 2.5rem;
+    text-align: center;
+}
+
+.about-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50vw;
+    height: 50vh;
+    max-width: 600px;
+    max-height: 400px;
+    background-color: #000000;
+    color: #ffffff;
+    z-index: 9999;
+    padding: 2rem;
+    border: 0.15rem solid #ffffff;
     border-radius: 0.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    font-family: "Henny Penny", system-ui;
+    font-size: 1.5rem;
+    line-height: 1.4;
+    overflow-y: auto;
+}
+
+.about-modal--hidden {
+    display: none;
+}
+
+.about-close {
+    position: absolute;
+    top: 0.5rem;
+    right: 1rem;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 2rem;
+    cursor: pointer;
+    z-index: 10001;
+    padding: 0;
+    line-height: 1;
+}
+
+.about-link {
+    color: #ffffff;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.about-link:hover {
+    color: #cccccc;
+}
+
+/* Адаптивность под маленькие экраны */
+@media (max-width: 768px) {
+    .tab-media,
+    .page_name {
+        width: 8rem;
+        height: 8rem;
+    }
+
+    .tab-caption {
+        font-size: 1rem;
+    }
+
+    .clip-controls {
+        bottom: 1vh;
+        gap: 0.25rem;
+        padding: 0.3rem 0.5rem;
+    }
+
+    .clip-btn {
+        height: 1.8rem;
+        min-width: 2.8rem;
+        font-size: 1rem;
+        padding: 0 0.5rem;
+    }
+
+    .volume-slider {
+        width: 5rem;
+    }
+
+    .clip-counter,
+    .volume-label {
+        font-size: 0.9rem;
+        min-width: auto;
+    }
+
+    .scene-video,
+    .scene-image {
+        width: 15rem;
+        max-width: 90vw;
+        max-height: 75vh;
+    }
+
+    .phrase-board {
+        width: 90vw;
+        max-width: 28rem;
+        padding: 0.75rem;
+    }
+
+    .phrase-board__text,
+    .robot-phrase,
+    .welcome-prompt {
+        font-size: 1.5rem;
+    }
+
+    .image {
+        height: 15rem;
+        max-height: 60vh;
+    }
+
+    .about-modal {
+        width: 85vw;
+        height: auto;
+        max-height: 80vh;
+        font-size: 1.25rem;
+        padding: 1.5rem;
+    }
+
+    .about-close {
+        font-size: 1.5rem;
+        top: 0.25rem;
+        right: 0.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .tab-media,
+    .page_name {
+        width: 6.5rem;
+        height: 6.5rem;
+    }
+
+    .tabs {
+        gap: 0.25rem;
+        padding: 0.25rem 0;
+    }
+
+    .tab-caption {
+        font-size: 0.85rem;
+        margin-top: 0.25rem;
+    }
+
+    .clip-controls {
+        gap: 0.2rem;
+        padding: 0.25rem 0.4rem;
+    }
+
+    .clip-btn {
+        height: 1.6rem;
+        min-width: 2.4rem;
+        font-size: 0.85rem;
+        padding: 0 0.4rem;
+    }
+
+    .volume-slider {
+        width: 4rem;
+    }
+
+    .clip-counter,
+    .volume-label {
+        font-size: 0.8rem;
+    }
+
+    .scene-video,
+    .scene-image {
+        width: 12rem;
+        max-width: 88vw;
+        max-height: 70vh;
+    }
+
+    .phrase-board__text,
+    .robot-phrase,
+    .welcome-prompt {
+        font-size: 1.25rem;
+    }
+
+    .image {
+        height: 12rem;
+        max-height: 50vh;
+    }
+
+    .about-modal {
+        width: 90vw;
+        font-size: 1.1rem;
+        padding: 1rem;
+    }
+
+    .about-close {
+        font-size: 1.25rem;
+    }
 }
 

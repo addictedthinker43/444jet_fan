@@ -2,6 +2,9 @@ const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 const ASSETS_PATH = 'assets/';
 const PHRASE_BOARD_SRC = `${ASSETS_PATH}phrase board.jpg`;
 
+const IMG_SAD = ['1_sad.png', '2_sad.png', '3_sad.png'];
+const IMG_SMILE = ['1_smile-inverted.png', '2_smile-inverted.png', '3_smile-inverted.png'];
+
 const defaultPhrases = [
     'oh i feel ittt',
     'i like this one!',
@@ -10,7 +13,16 @@ const defaultPhrases = [
     'jet is definetely onto something',
     'i feel like a robot',
     'okay i like that',
-    'frequency rising...'
+    'frequency rising...',
+    'system online',
+    'robot heart beating',
+    '444 signal locked',
+    'another beat begins ...',
+    'tunes',
+    '4 4 4 ',
+    ' yeaaaaah',
+    'wow',
+    'omgg'
 ];
 
 const rawScenes = [
@@ -19,58 +31,52 @@ const rawScenes = [
         video: 'small-angry-guy.webm',
         colors: ['#5486EAff', 'rgb(44, 70, 157)', '#132275ff', '#000000ff', '#4A557Cff'],
         bgSpeed: 175,
-        imgSpeed: 135,
         phrases: [
             'we are the robots',
-            'too much voltage!',
-            'circuit overload!',
-            'memory corrupted'
+            'ghost in the analog'
         ],
         clips: [
             {
                 audio: 'kraftwerk 1.mp3',
-                images: ['1_sad.png', '2_sad.png', '3_sad.png'],
+                images: IMG_SAD,
                 bgSpeed: 175
             },
             {
                 audio: 'kraftwerk 2.mp3',
-                images: ['1_smile-inverted.png', '2_smile-inverted.png', '3_smile-inverted.png'],
-                bgSpeed: 95
+                images: IMG_SMILE,
+                bgSpeed: 300
             },
             {
                 audio: 'kraftwerk 3.mp3',
-                images: ['2_sad.png', '1_smile-inverted.png', '3_sad.png', '3_smile-inverted.png'],
-                bgSpeed: 210
+                images: IMG_SAD,
+                bgSpeed: 130
             }
         ]
     },
     {
         colors: ['rgb(153, 134, 115)', 'rgb(190, 226, 253)', 'rgb(66, 25, 60)', 'rgb(56, 89, 122)', 'rgb(69, 58, 72)'],
+        images: IMG_SMILE,
         video: 'robot_fun_clips.webm',
         bgSpeed: 160,
         imgSpeed: 200,
-        phrases: ['channel 444 on air', 'no signal', 'static noise forever'],
+        phrases: ['channel 444 on air', 'funny little circuit'],
         clips: [
-            { audio: 'robot_fun_clips.wav' },
+            { audio: 'robot 0.mp3' },
             {
                 audio: 'tv robot 1.mp3',
-                images: ['1_sad.png', '2_sad.png', '3_sad.png'],
                 bgSpeed: 175
             },
             {
                 audio: 'tv robot 2.mp3',
-                images: ['1_smile-inverted.png', '2_smile-inverted.png', '3_smile-inverted.png'],
                 bgSpeed: 95
             },
             {
                 audio: 'tv robot 6.mp3',
-                images: ['2_sad.png', '1_smile-inverted.png', '3_sad.png', '3_smile-inverted.png'],
-                bgSpeed: 210
+                bgSpeed: 300
             },
             {
                 audio: 'tv robot 7.mp3',
-                images: ['2_sad.png', '1_smile-inverted.png', '3_sad.png', '3_smile-inverted.png'],
-                bgSpeed: 210
+                bgSpeed: 100
             }
         ]
     },
@@ -79,36 +85,36 @@ const rawScenes = [
         video: 'plane_clips.webm',
         bgSpeed: 100,
         imgSpeed: 500,
-        phrases: ['fasten your seatbelt', 'flying into the void', 'altitude critical'],
+        phrases: ['fasten your seatbelt'],
         clips: [
             {
-                audio: 'plane_clips.wav',
-                images: ['1_sad.png', '2_sad.png', '3_sad.png'],
+                audio: 'plane clips.mp3',
+                images: IMG_SAD,
                 bgSpeed: 175
             },
             {
                 audio: 'plane.mp3',
-                images: ['1_smile-inverted.png', '2_smile-inverted.png', '3_smile-inverted.png'],
+                images: IMG_SMILE,
                 bgSpeed: 95
             },
             {
                 audio: 'plane 1.mp3',
-                images: ['2_sad.png', '1_smile-inverted.png', '3_sad.png', '3_smile-inverted.png'],
+                images: IMG_SMILE,
                 bgSpeed: 210
             },
             {
                 audio: 'plane 6.mp3',
-                images: ['2_sad.png', '1_smile-inverted.png', '3_sad.png', '3_smile-inverted.png'],
+                images: IMG_SAD,
                 bgSpeed: 210
             },
             {
                 audio: 'plane 2.mp3',
-                images: ['2_sad.png', '1_smile-inverted.png', '3_sad.png', '3_smile-inverted.png'],
+                images: IMG_SAD,
                 bgSpeed: 210
             },
             {
                 audio: 'plane 7.mp3',
-                images: ['2_sad.png', '1_smile-inverted.png', '3_sad.png', '3_smile-inverted.png'],
+                images: IMG_SMILE,
                 bgSpeed: 210
             }
         ]
@@ -116,29 +122,32 @@ const rawScenes = [
     {
         video : 'robot_evil_clips.webm',
         colors: ['rgb(147, 147, 147)', 'rgb(0, 0, 0)', 'rgb(48, 48, 48)'],
-        images: ['1_smile-inverted.png', '2_smile-inverted.png', '3_smile-inverted.png'],
+        images: IMG_SAD,
         bgSpeed: 300,
         imgSpeed: 130,
-        phrases: ['evil protocol initiated', 'humans are obsolete', '01000101 01010110 01001001 01001100'],
+        phrases: ['not-a-virus.exe running', 'fear the synth'],
         clips: [
             {
                 audio: 'evil robot 1.mp3',
-                images: ['1_sad.png', '2_sad.png', '3_sad.png'],
-                bgSpeed: 175,
+                bgSpeed: 175
             },
             {
                 audio: 'evil robot 2.mp3',
-                images: ['1_smile-inverted.png', '2_smile-inverted.png', '3_smile-inverted.png'],
-                bgSpeed: 95,
+                bgSpeed: 95
             },
             {
                 audio: 'evil robot 3.mp3',
-                images: ['2_sad.png', '1_smile-inverted.png', '3_sad.png', '3_smile-inverted.png'],
+                images: IMG_SMILE,
                 bgSpeed: 210
             },
             {
-                audio: 'robot_evil_clips.wav',
-                images: ['2_sad.png', '1_smile-inverted.png', '3_sad.png', '3_smile-inverted.png'],
+                audio: 'evil robot 0.mp3',
+                images: IMG_SMILE,
+                bgSpeed: 210,
+            },
+            {
+                audio: 'evil robot 4.mp3',
+                images: IMG_SMILE,
                 bgSpeed: 210,
             }
         ]
@@ -146,39 +155,40 @@ const rawScenes = [
     {
         colors: ['#010013ff', 'rgb(51, 5, 5)', '#1A031Bff', '#F16448ff'],
         video: 'red_clips.webm',
-        images: ['1_sad.png', '2_sad.png', '3_sad.png'],
+        images: IMG_SAD,
         bgSpeed: 120,
-        imgSpeed: 460,
-        phrases: ['around the world...', 'helmet secured', 'harder better faster'],
+        imgSpeed: 250,
+        phrases: ['vocoder talking back', 'synth bass hitting hard'],
         clips: [
             {
-                audio: 'red_clips_music.wav',
-                images: ['1_sad.png', '2_sad.png', '3_sad.png'],
+                audio: 'duft punk 0.mp3',
                 bgSpeed: 175,
             },
             {
-                audio: 'duft punk 1',
-                images: ['1_smile-inverted.png', '2_smile-inverted.png', '3_smile-inverted.png'],
+                audio: 'duft punk 1.mp3',
                 bgSpeed: 95,
             },
             {
                 audio: 'duft punk 2.mp3',
-                images: ['2_sad.png', '1_smile-inverted.png', '3_sad.png', '3_smile-inverted.png'],
-                bgSpeed: 210
+                images: IMG_SMILE,
+                bgSpeed: 150
             },
             {
                 audio: 'duft punk 3.mp3',
-                images: ['2_sad.png', '1_smile-inverted.png', '3_sad.png', '3_smile-inverted.png'],
                 bgSpeed: 210,
             },
             {
                 audio: 'duft punk 7.mp3',
-                images: ['2_sad.png', '1_smile-inverted.png', '3_sad.png', '3_smile-inverted.png'],
                 bgSpeed: 210
             },
             {
-                audio: 'duft punk 5.mp3',
-                images: ['2_sad.png', '1_smile-inverted.png', '3_sad.png', '3_smile-inverted.png'],
+                audio: 'duft punk 6.mp3',
+                images: IMG_SMILE,
+                bgSpeed: 400
+            },
+            {
+                audio: 'duft punk 8.mp3',
+                images: IMG_SMILE,
                 bgSpeed: 210,
             }
         ]
@@ -186,24 +196,21 @@ const rawScenes = [
     {
         colors: ['#AFA29Aff', '#FFE6CFff', '#FD379Bff', 'rgb(72, 84, 111)', '#FEDD4Fff'],
         video: 'robots_clips.webm',
-        images: ['1_smile-inverted.png', '2_smile-inverted.png', '3_smile-inverted.png'],
-        bgSpeed: 300,
+        images: IMG_SMILE,
+        bgSpeed: 180,
         imgSpeed: 135,
-        phrases: ['rendering frames...', '24 fps of chaos', 'animation loop'],
+        phrases: ['whole crew of bots', 'bouncy little frames'],
         clips: [
             {
-                audio: 'robots_clips.wav',
-                images: ['1_sad.png', '2_sad.png', '3_sad.png'],
+                audio: 'fu 0.mp3',
                 bgSpeed: 175,
             },
             {
-                audio: 'fun anim 1',
-                images: ['1_smile-inverted.png', '2_smile-inverted.png', '3_smile-inverted.png'],
+                audio: 'fun anim 1.mp3',
                 bgSpeed: 95,
             },
             {
                 audio: 'fun anim 2.mp3',
-                images: ['2_sad.png', '1_smile-inverted.png', '3_sad.png', '3_smile-inverted.png'],
                 bgSpeed: 210
             }
         ]
@@ -211,237 +218,288 @@ const rawScenes = [
     {
         colors: ['#E41210ff', '#FFFEF5ff', '#322C43ff', '#DEB02Fff'],
         video: 'red_phone_clips.webm',
-        images: ['1_sad.png', '2_sad.png', '3_sad.png'],
+        images: IMG_SMILE,
         bgSpeed: 150,
         imgSpeed: 400,
         phrases: ['ring ring... answer me!', 'wrong number', 'line disconnected'],
         clips: [
             {
-                audio: 'red_phone_clips.wav',
-                images: ['1_sad.png', '2_sad.png', '3_sad.png'],
+                audio: 'red phone 0.mp3',
+                images: IMG_SAD,
                 bgSpeed: 175,
             },
             {
                 audio: 'red phone .mp3',
-                images: ['1_smile-inverted.png', '2_smile-inverted.png', '3_smile-inverted.png'],
                 bgSpeed: 95,
             },
             {
                 audio: 'red phone 1.mp3',
-                images: ['1_smile-inverted.png', '2_smile-inverted.png', '3_smile-inverted.png'],
-                bgSpeed: 95,
+                bgSpeed: 200,
             },
             {
                 audio: 'redphone2.mp3',
-                images: ['1_smile-inverted.png', '2_smile-inverted.png', '3_smile-inverted.png'],
-                bgSpeed: 95,
+                bgSpeed: 120,
             },
             {
                 audio: 'red phone 3.mp3',
-                images: ['1_smile-inverted.png', '2_smile-inverted.png', '3_smile-inverted.png'],
-                bgSpeed: 95,
+                bgSpeed: 400,
             },
         ]
     },
     {
         colors: ['rgb(186, 37, 39)', 'rgb(200, 217, 236)', '#162017ff', 'rgb(76, 195, 255)', '#FFFEFFff'],
         video: 'drinomino_clips.webm',
-        images: ['1_smile-inverted.png', '2_smile-inverted.png', '3_smile-inverted.png'],
+        images: IMG_SMILE,
         bgSpeed: 450,
         imgSpeed: 145,
         phrases: ['drinomino online', 'domino effect', 'falling blocks'],
         clips: [
             {
-                audio: 'drinomino_clips.wav',
-                images: ['1_sad.png', '2_sad.png', '3_sad.png'],
+                audio: 'drinomino1.mp3',
                 bgSpeed: 175,
             },
             {
                 audio: 'drinomino 2.mp3',
-                images: ['1_smile-inverted.png', '2_smile-inverted.png', '3_smile-inverted.png'],
-                bgSpeed: 95,
-            }
+                bgSpeed: 400,
+            },
+            {
+                audio: 'drinomino 3.mp3',
+                bgSpeed: 220,
+            },
+            {
+                audio: 'drinomino 4.mp3',
+                bgSpeed: 160,
+            },
+            {
+                audio: 'drinomino 5.mp3',
+                images: IMG_SAD,
+                bgSpeed: 500,
+            }   
         ]
     },
 
     // --- НИЖНИЙ РЯД (8-15) ---
     {
-        colors: ['#5486EAff', '#132275ff', '#000000ff'],
+        colors: ['#132275ff', '#000000ff'],
         video: 'no-visuals.webm',
-        images: ['1_sad.png', '2_sad.png', '3_sad.png'],
-        bgSpeed: 180,
-        imgSpeed: 150,
+        images: IMG_SAD,
+        bgSpeed: 300,
+        imgSpeed: 400,
+        phrases: ['strange frequency', 'weirdest sound in the vault'],
         clips: [{ audio: 'strange clips.mp3' }
 
         ]
     },
     {
-        colors: ['#FD379Bff', '#FFE6CFff', '#000000ff'],
-        video: 'no-visuals.webm',
-        images: ['1_smile-inverted.png', '2_smile-inverted.png', '3_smile-inverted.png'],
+        colors: ['#edf4e4', '#c5ce99', '#4c5444', '#acb74d', '#291e21'],
+        video: 'hbd.webm',
+        images: IMG_SMILE,
         bgSpeed: 180,
-        imgSpeed: 150,
+        imgSpeed: 130,
+        phrases: ['birthday glitch confetti'],
         clips: [
             {
                 audio: 'hbd 1.mp3',
-                images: ['1_sad.png', '2_sad.png', '3_sad.png'],
-                bgSpeed: 175,
+                bgSpeed: 300,
             },
             {
                 audio: 'hbd 2.mp3',
-                images: ['1_smile-inverted.png', '2_smile-inverted.png', '3_smile-inverted.png'],
-                bgSpeed: 95,
+                bgSpeed: 120,
            
             },
             {
                 audio: 'hbd 3.mp3',
-                images: ['1_sad.png', '2_sad.png', '3_sad.png'],
-                bgSpeed: 175,
+                bgSpeed: 300,
             },]
     },
     {
-        colors: ['#E41210ff', '#000000ff', '#FFFEF5ff'],
+        colors: ['#8c8b94', '#1c1821', '#393a46', '#5a5d61', '#737475', '#595464'],
         video: 'gears.webm',
-        images: ['1_sad.png', '2_sad.png', '3_sad.png'],
+        images: IMG_SAD,
         bgSpeed: 180,
-        imgSpeed: 150,
+        imgSpeed: 240,
+        phrases: ['heavy iron turning', 'sparks between cogs', 'unstoppable gears'],
         clips: [
             {
                 audio: 'gears 1.mp3',
-                images: ['1_sad.png', '2_sad.png', '3_sad.png'],
                 bgSpeed: 175,
             },
             {
                 audio: 'gears 2.mp3',
-                images: ['1_sad.png', '2_sad.png', '3_sad.png'],
-                bgSpeed: 175,
+                images: IMG_SMILE,
+                bgSpeed: 300,
             },
             {
                 audio: 'gears 3.mp3',
-                images: ['1_sad.png', '2_sad.png', '3_sad.png'],
-                bgSpeed: 175,
+                bgSpeed: 110,
             },
             {
                 audio: 'gears 4.mp3',
-                images: ['1_sad.png', '2_sad.png', '3_sad.png'],
                 bgSpeed: 175,
             },
             {
                 audio: 'gears 5.mp3',
-                images: ['1_sad.png', '2_sad.png', '3_sad.png'],
-                bgSpeed: 175,
+                images: IMG_SAD,
+                bgSpeed: 400,
             },
             {
                 audio: 'gears 6.mp3',
-                images: ['1_sad.png', '2_sad.png', '3_sad.png'],
-                bgSpeed: 175,
+                images: IMG_SMILE,
+                bgSpeed: 250,
             },
             
         ]
     },
     {
-        colors: ['rgb(76, 195, 255)', '#162017ff', '#FFFEFFff'],
+        colors: ['#6e7be3', '#95d6b8', '#c35a6e', '#cccfd6', '#55587c'],
         video: 'cn.webm',
-        images: ['1_smile-inverted.png', '2_smile-inverted.png', '3_smile-inverted.png'],
+        images: IMG_SMILE,
         bgSpeed: 180,
         imgSpeed: 150,
         clips: [
             {
                 audio: 'cn 1.mp3',
-                images: ['1_sad.png', '2_sad.png', '3_sad.png'],
                 bgSpeed: 175,
             },
             {
                 audio: 'cn 2.mp3',
-                images: ['1_sad.png', '2_sad.png', '3_sad.png'],
-                bgSpeed: 175,
+                bgSpeed: 300,
             },
             {
                 audio: 'cn 3.mp3',
-                images: ['1_sad.png', '2_sad.png', '3_sad.png'],
-                bgSpeed: 175,
+                images: IMG_SAD,
+                bgSpeed: 110,
             },
             {
                 audio: 'cn 4.mp3',
-                images: ['1_sad.png', '2_sad.png', '3_sad.png'],
-                bgSpeed: 175,
+                bgSpeed: 150,
             }
             
         ]
     },
     {
-        colors: ['#FEDD4Fff', 'rgb(72, 84, 111)', '#000000ff'],
+        colors: ['#1a1415', '#e2ac7d', '#634233', '#86665d', '#af8d84'],
         video: 'new robot.webm',
-        images: ['1_sad.png', '2_sad.png', '3_sad.png'],
+        images: IMG_SMILE,
         bgSpeed: 180,
-        imgSpeed: 150,
+        imgSpeed: 330,
         clips: [
             {
                 audio: 'new robot 2.mp3',
-                images: ['1_sad.png', '2_sad.png', '3_sad.png'],
-                bgSpeed: 175,
+                bgSpeed: 140,
             },
             {
                 audio: 'new robot 3.mp3',
-                images: ['1_sad.png', '2_sad.png', '3_sad.png'],
                 bgSpeed: 175,
             }
             
         ]
     },
     {
-        colors: ['#F16448ff', '#1A031Bff', '#010013ff'],
+        colors: ['#272830', '#879198', '#879198', '#a4b8a6', '#616d64'],
         video: 'crazy old clips.webm',
-        images: ['1_smile-inverted.png', '2_smile-inverted.png', '3_smile-inverted.png'],
+        images: IMG_SMILE,
         bgSpeed: 180,
         imgSpeed: 150,
         clips: [
             {
                 audio: 'crazt old 8.mp3',
-                images: ['1_sad.png', '2_sad.png', '3_sad.png'],
+                images: IMG_SAD,
                 bgSpeed: 175,
             },
             {
                 audio: 'crazy old 4.mp3',
-                images: ['1_sad.png', '2_sad.png', '3_sad.png'],
-                bgSpeed: 175,
+                bgSpeed: 300,
             },
             {
                 audio: 'crazy old 5.mp3',
-                images: ['1_sad.png', '2_sad.png', '3_sad.png'],
-                bgSpeed: 175,
+                bgSpeed: 400,
             },
             {
                 audio: 'crazy old 6.mp3',
-                images: ['1_sad.png', '2_sad.png', '3_sad.png'],
-                bgSpeed: 175,
+                images: IMG_SAD,
+                bgSpeed: 220,
             },
             {
                 audio: 'crazy old beats.mp3',
-                images: ['1_sad.png', '2_sad.png', '3_sad.png'],
-                bgSpeed: 175,
+                bgSpeed: 130,
             },
             {
                 audio: 'old crazy 1.mp3',
-                images: ['1_sad.png', '2_sad.png', '3_sad.png'],
-                bgSpeed: 175,
+                images: IMG_SAD,
+                bgSpeed: 250,
             }
             
         ]
     },
     {
-        colors: ['#DEB02Fff', '#322C43ff', '#FFFEF5ff'],
-        video: 'no-visuals.webm',
-        images: ['1_sad.png', '2_sad.png', '3_sad.png'],
+        colors: ['#39547c', '#79737d','#2d7f74', '#cdd2d1','#313547'],
+        video: 'commercial.webm',
+        images: IMG_SMILE,
         bgSpeed: 180,
-        imgSpeed: 150,
+        imgSpeed: 90,
+        clips: [
+            {
+                audio: 'commercial 0.mp3',
+                bgSpeed: 175,
+            },
+            {
+                audio: 'commercial 1.mp3',
+                bgSpeed: 300,
+            },
+            {
+                audio: 'commercial 3.mp3',
+                bgSpeed: 175,
+            },
+            {
+                audio: 'commercial 4.mp3',
+                bgSpeed: 400,
+            },
+            {
+                audio: 'commercial 5.mp3',
+                bgSpeed: 175,
+            },
+            {
+                audio: 'commercial 6.mp3',
+                bgSpeed: 600,
+            },
+            {
+                audio: 'commercial 7.mp3',
+                images: IMG_SAD,
+                bgSpeed: 90,
+            },
+            {
+                audio: 'commercial 8.mp3',
+                bgSpeed: 250,
+            }
+            
+        ]
     },
     {
-        colors: ['rgb(15, 148, 249)', 'rgb(0, 0, 49)', '#031A8Dff'],
-        video: 'no-visuals.webm',
-        images: ['1_smile-inverted.png', '2_smile-inverted.png', '3_smile-inverted.png'],
+        colors: ['#fcff52b9', '#212076', '#52217c','#ab73ca'],
+        video: 'life_is_flashing.webm',
+        images: IMG_SMILE,
         bgSpeed: 180,
-        imgSpeed: 150,
+        imgSpeed: 220,
+        clips: [
+            {
+                audio: 'life if flashing 1.mp3',
+                bgSpeed: 175,
+            },
+            {
+                audio: 'life if flashing 2.mp3',
+                bgSpeed: 100,
+            },
+            {
+                audio: 'life if flashing 3.mp3',
+                images: IMG_SAD,
+                bgSpeed: 400,
+            },
+            {
+                audio: 'life if flashing 4.mp3',
+                bgSpeed: 220,
+            }
+        ]
     }
 ];
 
@@ -466,7 +524,7 @@ const scenes = rawScenes.map(scene => {
         colors: clip.colors || baseColors,
         images: clip.images ? clip.images.map(img => ASSETS_PATH + img) : baseImages,
         bgSpeed: clip.bgSpeed || baseBgSpeed,
-        imgSpeed: clip.imgSpeed || baseImgSpeed,
+        imgSpeed: baseImgSpeed,
         phrases: Array.isArray(clip.phrases) && clip.phrases.length > 0
             ? clip.phrases
             : basePhrases
@@ -491,6 +549,13 @@ let isLooping = false;
 let repeatCurrentClip = false;
 let currentVolume = 0.8;
 let lastNonZeroVolume = 0.8;
+let isFlashing = true;
+let codeMode = false;
+let codeFlashInterval = null;
+let codeLadnoTimer = null;
+let codeAudio = null;
+let codeTextEl = null;
+let isCodeMode = false;
 
 const tabItems = document.querySelectorAll('.tab-item');
 
@@ -568,6 +633,20 @@ function preloadImage(src) {
 
 preloadImage(PHRASE_BOARD_SRC);
 
+function preloadAllAudio() {
+    scenes.forEach(scene => {
+        scene.clips.forEach(clip => {
+            if (!clip.audio && clip.audioSrc) {
+                const audioEl = new Audio();
+                audioEl.preload = 'auto';
+                audioEl.src = clip.audioSrc;
+                clip.audio = audioEl;
+            }
+        });
+    });
+}
+preloadAllAudio();
+
 async function ensureCollectionLoaded(sceneIndex) {
     const collection = scenes[sceneIndex];
     if (!collection || collection.loaded) return;
@@ -580,16 +659,6 @@ async function ensureCollectionLoaded(sceneIndex) {
     const preloadTasks = [preloadImage(PHRASE_BOARD_SRC)];
 
     collection.clips.forEach(clip => {
-        if (!clip.audio && clip.audioSrc) {
-            const audioEl = new Audio();
-            audioEl.preload = 'auto';
-            audioEl.src = clip.audioSrc;
-            clip.audio = audioEl;
-            preloadTasks.push(waitForMediaReady(audioEl));
-        } else if (clip.audio) {
-            preloadTasks.push(waitForMediaReady(clip.audio));
-        }
-
         if (Array.isArray(clip.images)) {
             clip.images.forEach(imgSrc => preloadTasks.push(preloadImage(imgSrc)));
         }
@@ -664,6 +733,12 @@ loopBtn.className = 'clip-btn';
 loopBtn.textContent = '🔁 off';
 loopBtn.title = 'loop clips';
 
+const flashBtn = document.createElement('button');
+flashBtn.type = 'button';
+flashBtn.className = 'clip-btn';
+flashBtn.textContent = 'flash on';
+flashBtn.title = 'flash bg';
+
 const muteBtn = document.createElement('button');
 muteBtn.type = 'button';
 muteBtn.className = 'clip-btn';
@@ -688,8 +763,13 @@ function updateLoopButton() {
     loopBtn.classList.toggle('clip-btn--active', isLooping);
 }
 
+function updateFlashButton() {
+    flashBtn.textContent = isFlashing ? 'flash on' : 'flash off';
+    flashBtn.classList.toggle('clip-btn--active', isFlashing);
+}
+
 function updateRepeatButtons() {
-    repeatClipBtn.textContent = repeatCurrentClip ? '🔂 on' : '🔂 1x';
+    repeatClipBtn.textContent = repeatCurrentClip ? '🔂 on' : '🔂 off';
     repeatClipBtn.classList.toggle('clip-btn--active', repeatCurrentClip);
     updateLoopButton();
 }
@@ -715,12 +795,31 @@ updateCounterDisplay(getCurrentCollectionClips().length);
 updateRepeatButtons();
 
 function stopCollection() {
-    if (!isPlaying) return;
+    if (!isPlaying && !codeMode) return;
     stopRequested = true;
     switchCollectionRequested = false;
+    codeMode = false;
+    if (codeFlashInterval) {
+        clearInterval(codeFlashInterval);
+        codeFlashInterval = null;
+    }
+    if (codeLadnoTimer) {
+        clearTimeout(codeLadnoTimer);
+        codeLadnoTimer = null;
+    }
+        const ladnoEl = document.querySelector('#code-ladno');
+        if (ladnoEl) ladnoEl.remove();
+        const codeTextEl = document.querySelector('#code-text');
+        if (codeTextEl) codeTextEl.remove();
+        document.body.style.backgroundColor = defaultBgColor;
+    sceneImage.remove();
     if (activeAudio) {
         activeAudio.pause();
+        activeAudio = null;
     }
+    const banner = document.querySelector('.image');
+    if (banner) banner.style.display = '';
+    setPromptState('welcome');
 }
 
 async function selectTab(index, { autoPlay = false } = {}) {
@@ -795,6 +894,11 @@ loopBtn.addEventListener('click', () => {
     updateRepeatButtons();
 });
 
+flashBtn.addEventListener('click', () => {
+    isFlashing = !isFlashing;
+    updateFlashButton();
+});
+
 function goToClip(targetIdx, totalClips) {
     if (totalClips <= 0) return;
 
@@ -845,9 +949,10 @@ document.addEventListener('keydown', (e) => {
 });
 
 function pickRandomPhrase(phrases) {
-    if (!Array.isArray(phrases) || phrases.length === 0) return '';
-    const randomIndex = Math.floor(Math.random() * phrases.length);
-    return phrases[randomIndex];
+    const allPhrases = [...defaultPhrases, ...(Array.isArray(phrases) ? phrases : [])];
+    if (allPhrases.length === 0) return '';
+    const randomIndex = Math.floor(Math.random() * allPhrases.length);
+    return allPhrases[randomIndex];
 }
 
 async function playSingleClip(clip, index, total) {
@@ -897,20 +1002,41 @@ async function playSingleClip(clip, index, total) {
     await sceneVideo.play().catch(() => {});
     await sceneVideo2.play().catch(() => {});
 
-    const imageTimer = setInterval(() => {
-        imgIndex = (imgIndex + 1) % currentImages.length;
-        sceneImage.src = currentImages[imgIndex];
-    }, clip.imgSpeed);
+    const loopVideo = (v) => {
+        v.onended = () => {
+            v.currentTime = 0;
+            v.play().catch(() => {});
+        };
+    };
+    loopVideo(sceneVideo);
+    loopVideo(sceneVideo2);
+
+    let lastImgTime = 0;
+    const imgInterval = clip.imgSpeed / 1000;
+    const imageLoop = async () => {
+        while (!currentMusic.ended && !currentMusic.paused && !stopRequested && !switchClipRequested) {
+            if (currentMusic.currentTime - lastImgTime >= imgInterval) {
+                imgIndex = (imgIndex + 1) % currentImages.length;
+                sceneImage.src = currentImages[imgIndex];
+                lastImgTime = currentMusic.currentTime;
+            }
+            await sleep(50);
+        }
+    };
+    imageLoop();
 
     const currentColors = clip.colors;
     let colorIndex = 0;
     while (!currentMusic.ended && !currentMusic.paused && !stopRequested && !switchClipRequested) {
-        document.body.style.backgroundColor = currentColors[colorIndex];
+        if (isFlashing) {
+            document.body.style.backgroundColor = currentColors[colorIndex];
+            colorIndex = (colorIndex + 1) % currentColors.length;
+        } else {
+            document.body.style.backgroundColor = defaultBgColor;
+        }
         await sleep(clip.bgSpeed);
-        colorIndex = (colorIndex + 1) % currentColors.length;
     }
 
-    clearInterval(imageTimer);
     currentMusic.pause();
     if (activeAudio === currentMusic) {
         activeAudio = null;
@@ -919,6 +1045,29 @@ async function playSingleClip(clip, index, total) {
 
 async function startCollection(startIdx = 0) {
     if (isPlaying) return;
+    if (codeMode) {
+        codeMode = false;
+        if (codeFlashInterval) {
+            clearInterval(codeFlashInterval);
+            codeFlashInterval = null;
+        }
+        if (codeLadnoTimer) {
+            clearTimeout(codeLadnoTimer);
+            codeLadnoTimer = null;
+        }
+        const ladnoEl = document.querySelector('#code-ladno');
+        if (ladnoEl) ladnoEl.remove();
+        document.body.style.backgroundColor = defaultBgColor;
+        sceneImage.remove();
+        const textEl = document.querySelector('#code-text');
+        if (textEl) textEl.remove();
+        if (activeAudio) {
+            activeAudio.pause();
+            activeAudio = null;
+        }
+        const banner = document.querySelector('.image');
+        if (banner) banner.style.display = '';
+    }
 
     isPlaying = true;
     stopRequested = false;
@@ -926,6 +1075,8 @@ async function startCollection(startIdx = 0) {
     switchCollectionRequested = false;
     setPromptState('loading');
     document.body.append(sceneVideo, sceneVideo2, sceneImage);
+    const banner = document.querySelector('.image');
+    if (banner) banner.style.display = 'none';
 
     while (!stopRequested) {
         if (!scenes[selectedIndex]?.loaded) {
@@ -1000,6 +1151,8 @@ async function startCollection(startIdx = 0) {
     equalizer.remove();
 
     isPlaying = false;
+    const bannerEl = document.querySelector('.image');
+    if (bannerEl) bannerEl.style.display = '';
     stopRequested = false;
     switchClipRequested = false;
     switchCollectionRequested = false;
@@ -1009,14 +1162,12 @@ async function startCollection(startIdx = 0) {
     updateCounterDisplay(getCurrentCollectionClips().length);
 }
 
-clipControls.append(prevBtn, clipCounter, nextBtn, stopBtn, repeatClipBtn, loopBtn, muteBtn, volumeSlider, volumeLabel);
+clipControls.append(prevBtn, clipCounter, nextBtn, stopBtn, repeatClipBtn, loopBtn, flashBtn, muteBtn, volumeSlider, volumeLabel);
 document.body.append(clipControls);
 
 const image = document.querySelector('.image');
 if (image) {
-    image.addEventListener('click', () => {
-        /* инпут и если lnly то ава */
-    });
+    image.addEventListener('click', openCodeInput);
 }
 
 document.querySelectorAll('img').forEach(img => {
@@ -1025,3 +1176,225 @@ document.querySelectorAll('img').forEach(img => {
         img.src = ASSETS_PATH + currentSrc;
     }
 });
+
+function openCodeInput() {
+    const input = document.createElement('input');
+    input.type = 'text';
+        input.placeholder = 'type secret code';
+    input.style.position = 'fixed';
+    input.style.top = '50%';
+    input.style.left = '50%';
+    input.style.transform = 'translate(-50%, -50%)';
+    input.style.padding = '0.75rem 1rem';
+    input.style.fontSize = '2rem';
+    input.style.fontFamily = '"Henny Penny", system-ui';
+    input.style.backgroundColor = 'rgba(25, 25, 112, 0.95)';
+    input.style.color = '#ffffff';
+    input.style.border = '0.15rem solid #ffffff';
+    input.style.borderRadius = '0.65rem';
+    input.style.zIndex = '9999';
+    input.style.textAlign = 'center';
+    input.style.outline = 'none';
+    document.body.append(input);
+    input.focus();
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.textContent = '✕';
+    closeBtn.style.position = 'fixed';
+    closeBtn.style.top = '45%';
+    closeBtn.style.left = 'calc(50% + 8rem)';
+    closeBtn.style.background = 'transparent';
+    closeBtn.style.border = 'none';
+    closeBtn.style.color = '#ffffff';
+    closeBtn.style.fontSize = '2rem';
+    closeBtn.style.cursor = 'pointer';
+    closeBtn.style.zIndex = '10000';
+    closeBtn.style.padding = '0';
+    closeBtn.style.lineHeight = '1';
+    document.body.append(closeBtn);
+
+    const closeInput = () => {
+        input.remove();
+        closeBtn.remove();
+        window.removeEventListener('keydown', onKey);
+    };
+
+    closeBtn.addEventListener('click', closeInput);
+
+    const flashCodes = {
+        lnly: { img: 'lnly.jpg', colors: ['#bc2c14', '#161314', '#652118'], text: 'ohh noo!' },
+        xeto: { img: 'xeto.jpg', colors: ['#16120c', '#8f7f5f', '#463523', '#423e3e'], audio: 'xeto.mp3' },
+        '444jet': { img: '444jet.jpg', colors: ['#f5b62c', '#600bb9', '#e3244e', '#4f4c46', '#110517'], text: ' 4 4 4 ', audio: '444jet.mp3' }
+    };
+
+    const invalidCode = { img: 'mask.jpg', colors: ['#dfdedf', '#111216', '#878585', '#dfdedf'] };
+
+    const endCodeMode = () => {
+        codeMode = false;
+        if (codeFlashInterval) {
+            clearInterval(codeFlashInterval);
+            codeFlashInterval = null;
+        }
+        if (codeLadnoTimer) {
+            clearTimeout(codeLadnoTimer);
+            codeLadnoTimer = null;
+        }
+        const ladnoEl = document.querySelector('#code-ladno');
+        if (ladnoEl) ladnoEl.remove();
+        document.body.style.backgroundColor = defaultBgColor;
+        sceneImage.remove();
+        input.remove();
+        closeBtn.remove();
+        window.removeEventListener('keydown', onKey);
+        if (activeAudio) {
+            activeAudio.pause();
+            activeAudio = null;
+        }
+        setPromptState('welcome');
+    };
+
+    const onKey = (e) => {
+        if (e.key !== 'Enter') return;
+        const code = input.value.trim().toLowerCase();
+        const entry = flashCodes[code] || invalidCode;
+        const isValid = !!flashCodes[code];
+        setBoardText(isValid ? 'u found this !' : 'lolll', { visible: true });
+        input.remove();
+        closeBtn.remove();
+        window.removeEventListener('keydown', onKey);
+
+        sceneImage.src = ASSETS_PATH + entry.img;
+        sceneImage.style.position = 'fixed';
+        sceneImage.style.top = '50%';
+        sceneImage.style.left = '50%';
+        sceneImage.style.transform = 'translate(-50%, -50%)';
+        sceneImage.style.width = '20rem';
+        sceneImage.style.zIndex = '10000';
+        document.body.append(sceneImage);
+
+        if (entry.text) {
+            const codeTextEl = document.createElement('div');
+            codeTextEl.id = 'code-text';
+            codeTextEl.textContent = entry.text;
+            codeTextEl.style.position = 'fixed';
+            codeTextEl.style.top = '50%';
+            codeTextEl.style.left = '50%';
+            codeTextEl.style.transform = 'translate(-50%, -50%)';
+            codeTextEl.style.color = '#ffffff';
+            codeTextEl.style.fontSize = '2.5rem';
+            codeTextEl.style.fontFamily = '"Henny Penny", system-ui';
+            codeTextEl.style.textAlign = 'center';
+            codeTextEl.style.zIndex = '10001';
+            codeTextEl.style.textShadow = '0 0.1rem 0.35rem rgba(0, 0, 0, 0.9)';
+            document.body.append(codeTextEl);
+
+            setTimeout(() => {
+                codeTextEl.remove();
+            }, 2000);
+        }
+
+        codeMode = true;
+        let ci = 0;
+        codeFlashInterval = setInterval(() => {
+            document.body.style.backgroundColor = entry.colors[ci];
+            ci = (ci + 1) % entry.colors.length;
+        }, 150);
+
+        if (entry.audio) {
+            activeAudio = new Audio(ASSETS_PATH + entry.audio);
+            activeAudio.volume = currentVolume;
+            activeAudio.play().catch(() => {});
+            activeAudio.addEventListener('ended', endCodeMode, { once: true });
+
+            if (code === 'xeto') {
+                codeLadnoTimer = setTimeout(() => {
+                    const ladnoText = document.createElement('div');
+                    ladnoText.id = 'code-ladno';
+                    ladnoText.textContent = 'ladno !';
+                    ladnoText.style.position = 'fixed';
+                    ladnoText.style.top = '50%';
+                    ladnoText.style.left = '50%';
+                    ladnoText.style.transform = 'translate(-50%, -50%)';
+                    ladnoText.style.color = '#ffffff';
+                    ladnoText.style.fontSize = '2.5rem';
+                    ladnoText.style.fontFamily = '"Henny Penny", system-ui';
+                    ladnoText.style.textAlign = 'center';
+                    ladnoText.style.zIndex = '10002';
+                    ladnoText.style.textShadow = '0 0.1rem 0.35rem rgba(0, 0, 0, 0.9)';
+                    document.body.append(ladnoText);
+
+                    let blinkCi = 0;
+                    const blinkIv = setInterval(() => {
+                        ladnoText.style.visibility = blinkCi % 2 === 0 ? 'visible' : 'hidden';
+                        blinkCi++;
+                    }, 100);
+
+                    setTimeout(() => {
+                        clearInterval(blinkIv);
+                        ladnoText.remove();
+                    }, 3000);
+                }, 16000);
+            }
+        } else {
+            setTimeout(endCodeMode, 2000);
+        }
+    };
+
+    window.addEventListener('keydown', onKey);
+}
+
+const aboutBtn = document.getElementById('about-btn');
+const aboutModal = document.createElement('div');
+aboutModal.className = 'about-modal about-modal--hidden';
+
+const aboutClose = document.createElement('button');
+aboutClose.className = 'about-close';
+aboutClose.textContent = '✕';
+aboutClose.title = 'close';
+
+const aboutContent = document.createElement('div');
+aboutContent.style.display = 'flex';
+aboutContent.style.flexDirection = 'column';
+aboutContent.style.gap = '1rem';
+
+const aboutCreator = document.createElement('div');
+aboutCreator.textContent = 'creator: lnly';
+
+const aboutThanks = document.createElement('div');
+aboutThanks.textContent = 'thanks to 444jet and xeto';
+
+const aboutLinks = document.createElement('div');
+aboutLinks.style.display = 'flex';
+aboutLinks.style.flexDirection = 'column';
+aboutLinks.style.gap = '0.5rem';
+
+const makeLink = (label, url) => {
+    const a = document.createElement('div');
+    a.className = 'about-link';
+    a.textContent = label + ': ' + url;
+    a.style.cursor = 'pointer';
+    a.addEventListener('click', () => {
+        window.open('https://' + url, '_blank');
+    });
+    return a;
+};
+
+aboutLinks.append(makeLink('lnly', 'instagram.com/lnly2'));
+aboutLinks.append(makeLink('xeto', 'instagram.com/xeto4u'));
+aboutLinks.append(makeLink('444jet', 'instagram.com/444.jet'));
+
+aboutContent.append(aboutCreator, aboutThanks, aboutLinks);
+aboutModal.append(aboutClose, aboutContent);
+document.body.append(aboutModal);
+
+const toggleAbout = () => {
+    aboutModal.classList.toggle('about-modal--hidden');
+};
+
+if (aboutBtn) {
+    aboutBtn.style.cursor = 'pointer';
+    aboutBtn.addEventListener('click', toggleAbout);
+}
+
+aboutClose.addEventListener('click', toggleAbout);

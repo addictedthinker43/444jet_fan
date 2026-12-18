@@ -1358,33 +1358,36 @@ aboutContent.style.display = 'flex';
 aboutContent.style.flexDirection = 'column';
 aboutContent.style.gap = '1rem';
 
-const aboutCreator = document.createElement('div');
-aboutCreator.textContent = 'creator: lnly';
+    const aboutCreator = document.createElement('div');
+    aboutCreator.textContent = 'creator: lnly';
 
-const aboutThanks = document.createElement('div');
-aboutThanks.textContent = 'thanks to 444jet and xeto';
+    const aboutThanks = document.createElement('div');
+    aboutThanks.textContent = 'thanks to 444jet and xeto';
 
-const aboutLinks = document.createElement('div');
-aboutLinks.style.display = 'flex';
-aboutLinks.style.flexDirection = 'column';
-aboutLinks.style.gap = '0.5rem';
+    const aboutContact = document.createElement('div');
+    aboutContact.textContent = 'if u have clips beats or other stuff contact me d96646620@gmail.com';
 
-const makeLink = (label, url) => {
-    const a = document.createElement('div');
-    a.className = 'about-link';
-    a.textContent = label + ': ' + url;
-    a.style.cursor = 'pointer';
-    a.addEventListener('click', () => {
-        window.open('https://' + url, '_blank');
-    });
-    return a;
-};
+    const aboutLinks = document.createElement('div');
+    aboutLinks.style.display = 'flex';
+    aboutLinks.style.flexDirection = 'column';
+    aboutLinks.style.gap = '0.5rem';
 
-aboutLinks.append(makeLink('lnly', 'instagram.com/lnly2'));
-aboutLinks.append(makeLink('xeto', 'instagram.com/xeto4u'));
-aboutLinks.append(makeLink('444jet', 'instagram.com/444.jet'));
+    const makeLink = (label, url) => {
+        const a = document.createElement('div');
+        a.className = 'about-link';
+        a.textContent = label + ': ' + url;
+        a.style.cursor = 'pointer';
+        a.addEventListener('click', () => {
+            window.open('https://' + url, '_blank');
+        });
+        return a;
+    };
 
-aboutContent.append(aboutCreator, aboutThanks, aboutLinks);
+    aboutLinks.append(makeLink('lnly', 'instagram.com/lnly2'));
+    aboutLinks.append(makeLink('xeto', 'instagram.com/xeto4u'));
+    aboutLinks.append(makeLink('444jet', 'instagram.com/444.jet'));
+
+    aboutContent.append(aboutCreator, aboutThanks, aboutContact, aboutLinks);
 aboutModal.append(aboutClose, aboutContent);
 document.body.append(aboutModal);
 
